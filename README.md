@@ -155,7 +155,33 @@ Como `not_found_handling` está em `single-page-application`, qualquer caminho s
 por este Worker devolve a página. Isso é proposital: a URL vai para anúncio, bio e
 prospecção, e um caractere a mais no fim do link não pode virar 404.
 
-### O link curto da bio: `/dinheiroparado`
+### Os links curtos das bios
+
+Na bio aparece só o caminho curto. As UTMs ficam no destino da regra, no painel, e
+quem clica nunca as vê — chega na página já etiquetado. São Redirect Rules em
+**genosgroup.com.br › Regras › Visão geral**, e **não passam por este Worker**.
+
+| Na bio | Perfil | Vai para |
+| --- | --- | --- |
+| `/comeceaqui` | Instagram da Thalita | `/avaliacao` com `utm_source=instagram_thalita` |
+| `/bio` | Instagram da Genos | `/avaliacao` com `utm_source=instagram_genos` |
+| `/dinheiroparado` | antigo, da bio da Thalita | o mesmo que `/comeceaqui` |
+
+Os dois novos são **302 e não 301**, de propósito. O 301 é "mudança permanente" e o
+navegador memoriza o destino: é por isso que quem clicou no `/dinheiroparado` antes de
+22/12/2026 pode continuar indo para a avaliação antiga por um tempo. Com 302, o destino
+pode ser repointado numa troca de oferta sem esse efeito — que é justamente o que se
+espera de um link fixo de bio.
+
+Por isso também o nome é do **perfil**, não da oferta: `/comeceaqui` e `/bio` continuam
+valendo quando a avaliação mudar de novo, bastando trocar o destino no painel. O
+`/dinheiroparado` é o contraexemplo: o nome fala da oferta de 2026 e a página já não
+fala disso.
+
+As três apontam para `utm_campaign=pontas`. Se uma ficar para trás, o mesmo tráfego se
+divide em duas campanhas no GA4 e os números param de somar.
+
+### A regra antiga: `/dinheiroparado`
 
 `genosgroup.com.br/dinheiroparado` é o link da bio do Instagram da Thalita. Ele **não
 passa por este Worker**: é uma Redirect Rule no painel (**genosgroup.com.br › Regras ›
