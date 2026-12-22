@@ -192,8 +192,13 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
 
-    // Desvio do braço "outro tipo de negócio". Sai daqui antes de tocar em
-    // qualquer coisa do fluxo de clínica, que segue exatamente como estava.
+    /* A avaliação das pontas (genosgroup.com.br/avaliacao desde 22/12/2026)
+       manda tipo 'outro' como a anterior, então o desvio dela tem que vir
+       ANTES: as perguntas são outras e a aba é outra. */
+    if (d.origem === 'avaliacao-pontas') { return gravarPontas(d); }
+
+    // Desvio do braço "outro tipo de negócio" da avaliação anterior, hoje
+    // descontinuada. Fica para não perder lead de link antigo que ainda role.
     if (d.tipo === 'outro') { return gravarOutro(d); }
 
     var c = d.calculo || {};
@@ -353,6 +358,106 @@ function gravarOutro(d) {
     d.url || ''
   ]);
   return responder({ok: true, msg: 'outro negócio registrado'});
+}
+
+/* ============================================================
+   AVALIAÇÃO DAS PONTAS — marketing, vendas ou gestão
+   ============================================================
+   Aba própria, e não colunas novas na "Outros negócios", por um motivo
+   simples: são outras perguntas. Das 16 chaves de resposta que gravarOutro
+   procura, NENHUMA existe no payload desta página — as cinco colunas de
+   resposta daquela aba sairiam vazias em todo lead, para sempre, e ainda
+   assim faltaria lugar para ponta, estrutura, pessoas_nao_compram e as 11
+   respostas. Seriam 31 colunas, metade morta.
+
+   A avaliação anterior foi descontinuada, então "Outros negócios" vira
+   registro histórico fechado. Esta nasce limpa, com as colunas que ela usa.
+   É a mesma regra de sempre: uma aba por funil. */
+var ABA_PONTAS = 'Pontas';
+var CABECALHO_PONTAS = [
+  'Data', 'Instagram', 'WhatsApp',
+
+  /* A leitura: o que o cálculo da página concluiu. Chaves normalizadas, boas
+     para filtrar e somar, ao lado das respostas cruas que a pessoa marcou. */
+  'Ponta', 'Estrutura (chave)', 'Faixa (chave)',
+  'Não compram/mês', 'Parado/mês',
+
+  /* As 11 respostas, na ordem em que foram perguntadas. */
+  'Estrutura do negócio', 'Contatos/mês', 'Primeira mensagem',
+  'Sabe de onde vêm', 'De cada 10, compram', 'Depois do preço',
+  'Quando some', 'Ticket', 'Uma semana fora', 'Mês cheio', 'Faturamento',
+
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'URL',
+
+  /* Do n8n, como nas outras abas: o script nunca escreve nela, e a célula
+     vazia é o estado "ainda não avisado". */
+  'Avisado?'
+];
+
+function gravarPontas(d) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  garantirFuso(ss);
+  var aba = ss.getSheetByName(ABA_PONTAS);
+
+  /* Largura diferente da esperada só é anotada, nunca arquiva a aba: ver o
+     comentário do prepararPlanilha sobre o estrago que isso causou. */
+  if (aba && aba.getLastColumn() !== CABECALHO_PONTAS.length) {
+    anotarErro('Aba "' + ABA_PONTAS + '" com ' + aba.getLastColumn() +
+               ' colunas e o script espera ' + CABECALHO_PONTAS.length +
+               '. O lead foi gravado assim mesmo. Acerte o cabeçalho.');
+  }
+
+  if (!aba) {
+    aba = ss.insertSheet(ABA_PONTAS);
+    aba.appendRow(CABECALHO_PONTAS);
+    aba.getRange(1, 1, 1, CABECALHO_PONTAS.length)
+       .setFontWeight('bold').setVerticalAlignment('middle');
+    aba.setFrozenRows(1);
+    aba.setFrozenColumns(3);
+    aba.setRowHeight(1, 38);
+
+    pintar(aba, 1,  3, LARANJA);   // quem é
+    pintar(aba, 4,  5, '#FFFFFF'); // a leitura
+    pintar(aba, 9,  11, '#F5F2ED'); // as respostas
+    pintar(aba, 20, 6, LARANJA);   // de onde veio, e o Avisado? do n8n
+
+    aba.getRange(2, 1, 5000, 1).setNumberFormat('dd/mm/yyyy HH:mm');
+    aba.getRange(2, 8, 5000, 1).setNumberFormat('R$ #,##0');
+
+    var larg = [140, 190, 140,
+                110, 150, 120, 140, 130,
+                230, 150, 240, 250, 170, 230, 230, 170, 250, 230, 160,
+                110, 110, 170, 130, 320, 130];
+    for (var i = 0; i < larg.length; i++) aba.setColumnWidth(i + 1, larg[i]);
+
+    aba.getRange(1, 1, aba.getMaxRows(), CABECALHO_PONTAS.length).createFilter();
+  }
+
+  var u = d.utm || {};
+  var c = d.calculo || {};
+  var r = d.respostas || {};
+  aba.appendRow([
+    new Date(),
+    d.instagram || '',
+    d.whatsapp || '',
+
+    c.ponta || '',
+    c.estrutura || '',
+    c.faixa || '',
+    c.pessoas_nao_compram === undefined ? '' : c.pessoas_nao_compram,
+    c.parado_mes || 0,
+
+    r.est || '', r.cont || '', r.msg || '',
+    r.ori || '', r.taxa || '', r.preco || '',
+    r.sumiu || '', r.tick || '', r.fora || '', r.cheio || '', r.fat || '',
+
+    u.utm_source || '',
+    u.utm_medium || '',
+    u.utm_campaign || '',
+    u.utm_content || '',
+    d.url || ''
+  ]);
+  return responder({ok: true, msg: 'ponta registrada'});
 }
 
 function pegarAba() {

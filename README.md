@@ -1,11 +1,44 @@
-# Página do Funil Avaliação · Orçamento Parado (v3)
+# Página do Funil Avaliação
 
-Diagnóstico de 11 perguntas que faz a clínica descobrir sozinha onde está o dinheiro.
-É a porta de entrada do funil AVALIAÇÃO e classifica o lead entre as duas saídas:
-Tratamento e Intervenção.
+Diagnóstico de 11 perguntas em `genosgroup.com.br/avaliacao`.
+
+> **Desde 22/12/2026 a página é a avaliação das pontas**, que pergunta qual ponta do
+> negócio está mais solta — marketing, vendas ou gestão — e serve a qualquer negócio,
+> com ou sem equipe.
+>
+> A avaliação anterior (*Orçamento Parado*, de clínica, com a bifurcação clínica
+> × serviço/comércio) foi **descontinuada**. Ela está guardada como backup em
+> [`docs/arquivo/avaliacao-orcamento-parado.html`](docs/arquivo/avaliacao-orcamento-parado.html),
+> **fora da pasta `public/`, portanto não servida**. Boa parte deste README ainda
+> descreve aquela página: o que vale para as duas é a regra do prefixo, o deploy e a
+> medição.
+
+## A avaliação das pontas
+
+Onze perguntas de múltipla escolha. O resultado aponta a ponta mais solta, estima
+quantas pessoas chamam e não compram por mês, quanto isso poderia valer, e entrega um
+plano para a semana — um plano diferente para quem trabalha sozinho e para quem já tem
+equipe.
+
+O lead cai na aba **`Pontas`** da planilha `[Funil AVALIAÇÃO] Leads`, própria, porque as
+perguntas são outras. Ver `apps-script/leads.gs`, no bloco da avaliação das pontas.
+
+Arquivos que a página usa, e que por isso **não podem ser apagados**:
+
+| Arquivo | Para quê |
+| --- | --- |
+| `public/avaliacao-pontas-og.png` | a prévia do link ao compartilhar (1200×630) |
+| `public/avaliacao-guia-vendas-perdidas-whatsapp.pdf` | o guia que aparece quando a ponta é vendas |
+
+`public/avaliacao-og.png` é da avaliação antiga e já não é usado por nenhuma página.
+Fica por enquanto, para não quebrar a prévia de link antigo que ainda circule.
 
 **URL no ar:** `https://genosgroup.com.br/avaliacao`
 **Hospedagem:** Cloudflare Workers (assets estáticos), com deploy automático a partir deste repositório.
+
+O link curto `genosgroup.com.br/dinheiroparado` continua valendo e não precisou de
+ajuste: ele aponta para o caminho `/avaliacao`, que não mudou. Só o conteúdo da página
+mudou. A UTM dele segue `utm_campaign=avaliacao`.
 
 > **O endereço é `genosgroup.com.br/avaliacao`,** confirmado pelo Genos em 01/10/2026.
 > O `clinicas.` saiu porque a ferramenta agora atende clínica E não-clínica; o
