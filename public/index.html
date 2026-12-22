@@ -66,7 +66,6 @@ label{font-weight:700;display:block;margin-bottom:8px}
 .chk{display:flex;gap:10px;font-weight:500;color:var(--tinta2);margin:16px 0;align-items:flex-start}.chk input{width:22px;height:22px;accent-color:var(--a1);flex:none}
 details{margin-top:28px;border-top:1px solid var(--linha);padding-top:14px}summary{font-weight:700;cursor:pointer;min-height:44px;padding:8px 0}details p{color:var(--tinta2);margin-top:8px}
 a.lk{color:var(--at);font-weight:700}
-footer{text-align:center;padding:20px;border-top:1px solid var(--linha);font-size:14px;color:var(--tinta3)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ops{grid-template-columns:1fr}.op{text-align:left;padding:14px 18px;line-height:1.35;font-weight:600}
@@ -85,7 +84,7 @@ footer{text-align:center;padding:20px;border-top:1px solid var(--linha);font-siz
   <p class="lead">Às vezes você mexe no marketing e o cliente se perde na venda. Ou vende bem e não dá conta de atender. Responda 11 perguntas e veja onde está escapando cliente.</p>
   <div class="tres"><div>Marketing</div><div class="s">Vendas</div><div>Gestão</div></div>
   <button class="btn largo" id="comecar">Descobrir a minha</button>
-  <p class="peq" style="margin-top:14px;text-align:center">Serve para quem trabalha sozinho e para quem já tem equipe. Leva uns 2 minutos.</p>
+  <p class="peq" style="margin-top:14px;text-align:center">Leva só uns 2 minutos.</p>
 </section>
 <section class="tela" id="t1">
   <p class="passo" id="passo"></p><h2 id="perg"></h2><p class="ajuda" id="ajuda"></p>
@@ -119,11 +118,10 @@ footer{text-align:center;padding:20px;border-top:1px solid var(--linha);font-siz
   <button class="volta" id="refazer" style="margin-top:12px">Responder de novo</button>
 </section>
 </main>
-<footer>Thalita Azeredo · Marketing, vendas e gestão</footer>
 <script>
 {
 /* Planilha, Analytics e Pixel. Vazio desliga. */
-const CONFIG={ENVIO:'https://script.google.com/macros/s/AKfycbzlM08Rcl0xgt222dy4jS_3TyEGQH1wtkSXk2IDGel3ck-69GEocxUq4xbPMz3lekhr/exec',GA:'G-X2G6KW4TNY',PIXEL:'624880005754303',WHATSAPP:'5521985237650',INSTAGRAM:'https://www.instagram.com/athalitazeredo/',GUIA:'https://genosgroup.com.br/avaliacao-guia-vendas-perdidas-whatsapp.pdf'};
+const CONFIG={ENVIO:'https://script.google.com/macros/s/AKfycbzlM08Rcl0xgt222dy4jS_3TyEGQH1wtkSXk2IDGel3ck-69GEocxUq4xbPMz3lekhr/exec',GA:'G-X2G6KW4TNY',PIXEL:'624880005754303',WHATSAPP:'5521985237650',GUIA:'https://genosgroup.com.br/avaliacao-guia-vendas-perdidas-whatsapp.pdf'};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
 if(CONFIG.GA){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA;document.head.appendChild(g);gtag('js',new Date());gtag('config',CONFIG.GA,{content_group:'Avaliação · Pontas',page_location:location.origin+'/avaliacao'+location.search})}
 if(CONFIG.PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.PIXEL);fbq('track','PageView')}
@@ -134,7 +132,7 @@ const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('pt-BR'),rs=n=>'R$\
 const NOME={mkt:'marketing',ven:'vendas',ges:'gestão'};
 /* s = quanto a resposta indica ponta solta, de 0 a 3. l = leitura que aparece no resultado. */
 const Q=[
- {id:'est',t:'Como é a estrutura do seu negócio hoje?',a:'As respostas servem para quem trabalha sozinho e para quem já tem time.',o:[{t:'Sou só eu'},{t:'Eu e mais 1 a 3 pessoas'},{t:'Tenho equipe com funções definidas'},{t:'Tenho equipe e também agência ou gestor de tráfego'}]},
+ {id:'est',t:'Como é a estrutura do seu negócio hoje?',a:'Isso muda o plano que você recebe no fim.',o:[{t:'Sou só eu'},{t:'Eu e mais 1 a 3 pessoas'},{t:'Tenho equipe com funções definidas'},{t:'Tenho equipe e também agência ou gestor de tráfego'}]},
  {id:'cont',n:1,t:'Quantas pessoas te chamam por mês querendo comprar?',a:'Some WhatsApp, direct, ligação e quem entra na loja.',o:[{t:'Quase ninguém',v:3},{t:'5 a 20',v:12},{t:'20 a 50',v:35},{t:'50 a 150',v:100},{t:'150 a 500',v:300},{t:'Mais de 500',v:700}]},
  {id:'msg',p:'mkt',t:'Qual é a primeira mensagem que você mais recebe?',a:'Pense nas últimas pessoas que te chamaram.',o:[
   {t:'“Quanto custa?”',s:3,l:'Quem abre a conversa pelo preço quase sempre ainda não entendeu o que muda entre você e o outro. Preço vira a única coisa que ela sabe comparar.'},
@@ -244,9 +242,9 @@ function resultado(){
   $('plG').innerHTML=k.pri==='ven'?`<a class="lk" href="${CONFIG.GUIA}" target="_blank" rel="noopener">Abrir o guia com as outras mensagens</a>`:'';
   const serv=op('fat').v>=3;
   $('cvT').textContent=serv?'Quer olhar isso com a gente?':'Quer entender melhor o que está por trás?';
-  $('cvX').textContent=serv?'Conte o que você vende e o que já tentou. A gente te diz o que olharia primeiro.':'No meu Instagram eu falo do comportamento que liga marketing, vendas e gestão.';
-  $('cvB').textContent=serv?'Conversar no WhatsApp':'Ir para o Instagram';
-  $('cvB').href=serv?`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz a avaliação e a minha ponta mais solta é ${NOME[k.pri]}. Quero conversar sobre o resultado.`)}`:CONFIG.INSTAGRAM;
+  $('cvX').textContent=serv?'Conte o que você vende e o que já tentou. A gente te diz o que olharia primeiro.':'Me manda o seu resultado e eu te digo por onde eu começaria.';
+  $('cvB').textContent='Conversar no WhatsApp';
+  $('cvB').href=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz a avaliação e a minha ponta mais solta é ${NOME[k.pri]}. Quero conversar sobre o resultado.`)}`;
   mostra(3)}
 $('comecar').onclick=$('refazer').onclick=()=>{i=0;evento('diagnostico_iniciado');pergunta()};
 let trava=0;
@@ -255,7 +253,7 @@ $('voltar').onclick=()=>{if(trava)return;if(i){i--;pergunta()}else{$('bar').styl
 $('voltaG').onclick=()=>pergunta();
 $('zap').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,-4)}-${v.slice(-4)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;$('erroZap').textContent=''});
 $('form').onsubmit=e=>{e.preventDefault();if($('zap').value.replace(/\D/g,'').length<10){$('erroZap').textContent='Coloque um WhatsApp com DDD.';return}enviar();evento('generate_lead');meta('Lead');const k=calc();evento('pontas_capturado',{ponta:k.firme?'firme':NOME[k.pri],faixa:FAT[r.fat]});resultado();evento('resultado_visto')};
-$('cvB').addEventListener('click',()=>{const w=op('fat').v>=3;evento(w?'whatsapp_clicado':'instagram_clicado');if(w)meta('Contact')});
+$('cvB').addEventListener('click',()=>{evento('whatsapp_clicado',{faixa:FAT[r.fat]});meta('Contact')});
 $('plG').addEventListener('click',e=>{if(e.target.closest('a'))evento('guia_baixado')});
 $('plL').addEventListener('click',async e=>{if(e.target.id!=='copiar')return;try{await navigator.clipboard.writeText($('msg').textContent);e.target.textContent='Copiada'}catch{e.target.textContent='Selecione o texto acima para copiar'}});
 }
