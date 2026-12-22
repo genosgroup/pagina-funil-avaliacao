@@ -265,7 +265,7 @@ function anotarErro(texto, contexto) {
 }
 
 function doGet() {
-  return responder({ok: true, msg: 'Endpoint do Orçamento Parado v3.2 no ar.'});
+  return responder({ok: true, msg: 'Endpoint v4 no ar: avaliação das pontas (aba Pontas) + abas antigas.'});
 }
 
 /**
