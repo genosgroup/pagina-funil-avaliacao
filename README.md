@@ -167,6 +167,11 @@ quem clica nunca as vê — chega na página já etiquetado. São Redirect Rules
 | `/bio` | Instagram da Genos | `/avaliacao` com `utm_source=instagram_genos` |
 | `/dinheiroparado` | antigo, da bio da Thalita | o mesmo que `/comeceaqui` |
 
+As três foram criadas/ajustadas pela API em 22/12/2026, na zona
+`6a0dab524e44d0b044cb6a01aba7dd8d`, ruleset `18b3e5f411144b0c817561e0e40ab413`
+(fase `http_request_dynamic_redirect`). Conferidas no ar: com e sem barra no fim, e com
+`?fbclid=` no fim, que é descartado.
+
 Os dois novos são **302 e não 301**, de propósito. O 301 é "mudança permanente" e o
 navegador memoriza o destino: é por isso que quem clicou no `/dinheiroparado` antes de
 22/12/2026 pode continuar indo para a avaliação antiga por um tempo. Com 302, o destino
