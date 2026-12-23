@@ -214,6 +214,29 @@ fala disso.
 As três apontam para `utm_campaign=pontas`. Se uma ficar para trás, o mesmo tráfego se
 divide em duas campanhas no GA4 e os números param de somar.
 
+#### Mexer nessas regras pela API, sem abrir o painel
+
+As três foram criadas assim em 22/12/2026, pelo conector da Cloudflare. Os escopos
+**mínimos** para ler e escrever Redirect Rules, conforme o `x-api-token-group` do spec:
+
+```
+Zone Zone Read                 achar a zona pelo nome
+Dynamic URL Redirects Write    ler e escrever as Redirect Rules
+```
+
+Só esses dois. Na tela de autorização da Cloudflare, em *Advanced › Edit base scopes*.
+Conceder `Full access` funciona, mas entrega a conta inteira — DNS incluso — e não há
+motivo: a tarefa cabe nesses dois.
+
+Duas armadilhas que custaram tentativas:
+
+- **`PATCH` de uma regra exige a regra inteira**, não só o campo que muda. Mandar só
+  `action_parameters` devolve `action is required`; mandar `action` junto devolve
+  `expression cannot be blank`. Leia a regra, troque o que precisa, reenvie tudo.
+- **`curl -L` num `POST` para o Apps Script vira `GET`** e devolve 405. O `/exec`
+  responde 302 para `script.googleusercontent.com`. O script **executa assim mesmo**,
+  então cada tentativa grava uma linha, mesmo quando o `curl` não lê a resposta.
+
 ### A regra antiga: `/dinheiroparado`
 
 `genosgroup.com.br/dinheiroparado` é o link da bio do Instagram da Thalita. Ele **não
