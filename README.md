@@ -155,6 +155,34 @@ Como `not_found_handling` está em `single-page-application`, qualquer caminho s
 por este Worker devolve a página. Isso é proposital: a URL vai para anúncio, bio e
 prospecção, e um caractere a mais no fim do link não pode virar 404.
 
+### A conversão dispara antes da confirmação da planilha, e isso é sabido
+
+O padrão da Genos (`AGENTS.md` §1.7) pede `generate_lead` e `Lead` **depois** da
+resposta de sucesso da API. Esta página dispara antes:
+
+```js
+enviar();                 // fetch sem esperar resposta, com .catch(()=>{})
+evento('generate_lead');
+meta('Lead');
+```
+
+**O risco:** se o endpoint cair, o lead não chega na planilha mas GA4 e Meta contam a
+conversão assim mesmo. Painel saudável, planilha vazia — e a Meta otimizando em cima de
+evento que não virou lead.
+
+**Por que fica assim mesmo**, decidido em 22/12/2026: a correção óbvia é disparar dentro
+do `.then()`, ou somar um evento `envio_falhou`. Só que o Apps Script responde com
+redirect para `script.googleusercontent.com`, e se o CORS falhar no navegador o `fetch`
+rejeita **mesmo com o lead gravado**. O alarme dispararia sozinho. Verificar isso exige
+um navegador de verdade, que a sessão de nuvem não tem.
+
+**O contrapeso que existe hoje:** manda-e-esquece nunca perde conversão por aba fechada
+cedo, e o n8n avisa a cada lead que entra — silêncio prolongado no WhatsApp é sinal.
+
+**Como conferir à mão**, de vez em quando: compare a contagem de `generate_lead` no GA4
+com o número de linhas da aba `Pontas` no mesmo período. Divergiu muito, o envio está
+falhando calado. Aí vale pagar o custo de testar a correção num navegador.
+
 ### Os links curtos das bios
 
 Na bio aparece só o caminho curto. As UTMs ficam no destino da regra, no painel, e
